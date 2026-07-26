@@ -13,9 +13,7 @@ def main():
     summary_csv_path = base_dir / "결과_요약.csv"
     
     # 웹용 JSON 저장 경로
-    web_dir = base_dir / "web"
-    web_dir.mkdir(exist_ok=True)
-    data_json_path = web_dir / "data.json"
+    data_json_path = base_dir / "data.json"
 
     # 1. 청렴신고 사건데이터 로드 및 분석
     if not cases_csv_path.exists():
