@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="행정안전부 청렴감사관실에서 제공하는 투명한 청렴 신고 현황 및 교육 분석 대시보드입니다.">
+    <title>행정안전부 청렴신고 현황 대시보드</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Progress Bar / Ambient background glow -->
+    <div class="ambient-glow"></div>
+
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i data-lucide="shield-check"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>행정안전부 <span>청렴감사관실</span></h1>
+                    <p class="subtitle">Public Integrity & Complaint Analytics Portal</p>
+                </div>
+            </div>
+            <div class="header-badge">
+                <span class="pulse-indicator"></span>
+                실시간 업데이트 중
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Statistics Section -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon case-total">
+                    <i data-lucide="folder-open"></i>
+                </div>
+                <div class="stat-details">
+                    <h3>총 신고 사건</h3>
+                    <div class="stat-number" id="stat-total">-</div>
+                    <p class="stat-sub">누적 접수 건수</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon case-completed">
+                    <i data-lucide="check-circle-2"></i>
+                </div>
+                <div class="stat-details">
+                    <h3>처리 완료 사건</h3>
+                    <div class="stat-number" id="stat-completed">-</div>
+                    <p class="stat-sub" id="stat-completed-rate">완료율: -%</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon case-avg">
+                    <i data-lucide="calendar"></i>
+                </div>
+                <div class="stat-details">
+                    <h3>평균 처리 기간</h3>
+                    <div class="stat-number" id="stat-avg">-</div>
+                    <p class="stat-sub">접수 후 완료까지 평균</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Layout: Grid -->
+        <div class="content-grid">
+            <!-- Left Side: Case List & Controls -->
+            <section class="main-panel">
+                <div class="panel-header">
+                    <div class="panel-title-area">
+                        <i data-lucide="list-filter"></i>
+                        <h2>신고 사건 목록 조회</h2>
+                    </div>
+                    <span class="results-badge" id="results-count">결과 0건</span>
+                </div>
+
+                <!-- Filter Controls -->
+                <div class="filter-controls">
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="search-input" placeholder="지역 또는 사건ID 검색...">
+                    </div>
+                    <div class="filter-selects">
+                        <div class="select-wrapper">
+                            <i data-lucide="tag"></i>
+                            <select id="filter-type">
+                                <option value="">모든 신고유형</option>
+                                <option value="금품수수">금품수수</option>
+                                <option value="직권남용">직권남용</option>
+                                <option value="공금유용">공금유용</option>
+                                <option value="이해충돌">이해충돌</option>
+                                <option value="예산횡령">예산횡령</option>
+                                <option value="기타">기타</option>
+                            </select>
+                        </div>
+                        <div class="select-wrapper">
+                            <i data-lucide="activity"></i>
+                            <select id="filter-status">
+                                <option value="">모든 처리상태</option>
+                                <option value="접수완료">접수완료</option>
+                                <option value="조사중">조사중</option>
+                                <option value="이첩">이첩</option>
+                                <option value="기각">기각</option>
+                                <option value="처리완료">처리완료</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cards Container -->
+                <div class="cards-grid" id="cards-container">
+                    <!-- Cards will be dynamically rendered here -->
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>사건 데이터를 로드하는 중입니다...</p>
+                    </div>
+                </div>
+
+                <!-- Pagination (Optional but nice to have) -->
+                <div class="pagination" id="pagination-controls">
+                    <!-- Dynamic page buttons -->
+                </div>
+            </section>
+
+            <!-- Right Side: RSS News & Education Statistics -->
+            <aside class="side-panel">
+                <!-- Education Chart/Stats Panel -->
+                <div class="sub-panel">
+                    <div class="panel-header-sub">
+                        <i data-lucide="graduation-cap"></i>
+                        <h3>기관유형별 평균 이수율</h3>
+                    </div>
+                    <div class="edu-list" id="edu-list-container">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- RSS Feed Panel -->
+                <div class="sub-panel">
+                    <div class="panel-header-sub">
+                        <i data-lucide="newspaper"></i>
+                        <h3>행안부 정책 동향 (보도자료)</h3>
+                    </div>
+                    <div class="rss-container" id="rss-feed-container">
+                        <div class="rss-loading">
+                            <div class="spinner-small"></div>
+                            <p>최신 뉴스 피드를 읽어오는 중...</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 행정안전부 청렴감사관실. All Rights Reserved. 본 페이지는 시민 공개용 정적 대시보드입니다.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
